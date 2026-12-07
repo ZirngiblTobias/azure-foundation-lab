@@ -6,7 +6,7 @@ set -euo pipefail
 RG="rg-fdlab-lab-sdc"
 LOC="swedencentral"
 VNET="vnet-fdlab-lab-sdc"
-TAGS="project=foundation-lab owner=${OWNER:-tobi} env=lab"
+TAGS="project=foundation-lab owner=${OWNER:-TZ} env=lab"
 
 # Virtual network
 az network vnet create -g "$RG" -n "$VNET" -l "$LOC" --address-prefixes 10.10.0.0/16 --tags $TAGS

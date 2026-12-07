@@ -7,7 +7,7 @@ set -euo pipefail
 RG="rg-fdlab-lab-sdc"
 LOC="swedencentral"
 VNET="vnet-fdlab-lab-sdc"
-TAGS="project=foundation-lab owner=${OWNER:-tobi} env=lab"
+TAGS="project=foundation-lab owner=${OWNER:-TZ} env=lab"
 SSH_PUB="${SSH_PUB:-$HOME/.ssh/azlab_ed25519.pub}"
 
 az vm create -g "$RG" -n vm-fdlab-01 -l "$LOC" \
