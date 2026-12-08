@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Creates the lab Linux VM: no public IP, no NIC-level NSG (the subnet NSG applies),
-# SSH key authentication only, 64 GB Premium SSD (P6) to stay within the free tier.
-# Disk and NIC are deleted together with the VM to keep cleanup simple.
+# Creates the lab Linux VM (Arm64, Standard_B2pts_v2): no public IP, no NIC-level NSG
+# (the subnet NSG applies), SSH key authentication only, 64 GB Premium SSD (P6)
+# to stay within the free tier. Disk and NIC are deleted together with the VM.
 set -euo pipefail
 
 RG="rg-fdlab-lab-sdc"
@@ -11,7 +11,7 @@ TAGS="project=foundation-lab owner=${OWNER:-TZ} env=lab"
 SSH_PUB="${SSH_PUB:-$HOME/.ssh/azlab_ed25519.pub}"
 
 az vm create -g "$RG" -n vm-fdlab-01 -l "$LOC" \
-  --image Ubuntu2404 --size Standard_B2ats_v2 \
+  --image Canonical:ubuntu-24_04-lts:server-arm64:latest --size Standard_B2pts_v2 \
   --vnet-name "$VNET" --subnet snet-app \
   --public-ip-address "" --nsg "" \
   --admin-username azureuser --ssh-key-values "$SSH_PUB" \
