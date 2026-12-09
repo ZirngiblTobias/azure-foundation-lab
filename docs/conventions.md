@@ -10,5 +10,6 @@ Region: swedencentral (Short: sdc)
 | NSG              | nsg-app, nsg-mgmt    |
 | VM               | vm-fdlab-01          |
 | Log Analytics    | log-fdlab-lab-sdc    |
+| Bastion          | bas-fdlab-lab-sdc    |
 
 Tags: project=foundation-lab, owner=TZ env=lab
