@@ -1,6 +1,8 @@
 # ADR 0001: Network design for the foundation lab
 
-Status: accepted · Date: 2026-12-08
+- Status: Accepted
+- Date: 2026-12-08
+- Owner: TZ
 
 ## Context
 A lab with one Linux VM, no access from the internet, as close to zero cost as possible.
