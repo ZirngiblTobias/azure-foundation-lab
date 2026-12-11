@@ -24,3 +24,6 @@ without an explicit outbound method).
 ## Consequences
 - Costs stay within the free tier.
 - In production I would use a NAT Gateway or a firewall with user-defined routes.
+- A static Standard public IP is billed hourly even while the VM is deallocated
+  (~3.50 EUR/month). It is therefore removed between sessions (scripts/04c-outbound-remove.sh)
+  and recreated before each session (scripts/04b-outbound.sh).
