@@ -1,0 +1,3 @@
+Syslog
+| where Facility in ("auth", "authpriv")
+| where SyslogMessage has_cs "Invalid user" or SyslogMessage has_cs "Failed password"

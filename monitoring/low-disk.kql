@@ -1,0 +1,2 @@
+Perf
+| where ObjectName == "Logical Disk" and CounterName == "% Free Space" and InstanceName == "/"

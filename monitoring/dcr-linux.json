@@ -1,0 +1,30 @@
+ {
+  "properties": {
+    "dataSources": {
+      "syslog": [
+        {
+          "name": "syslog-auth",
+          "streams": ["Microsoft-Syslog"],
+          "facilityNames": ["auth", "authpriv"],
+          "logLevels": ["Info", "Notice", "Warning", "Error", "Critical", "Alert", "Emergency"]
+        }
+      ],
+      "performanceCounters": [
+        {
+          "name": "perf-disk",
+          "streams": ["Microsoft-Perf"],
+          "samplingFrequencyInSeconds": 60,
+          "counterSpecifiers": ["Logical Disk(*)\\% Free Space", "Logical Disk(*)\\% Used Space"]
+        }
+      ]
+    },
+    "destinations": {
+      "logAnalytics": [
+        { "name": "law-fdlab", "workspaceResourceId": "__WORKSPACE_ID__" }
+      ]
+    },
+    "dataFlows": [
+      { "streams": ["Microsoft-Syslog", "Microsoft-Perf"], "destinations": ["law-fdlab"] }
+    ]
+  }
+}
