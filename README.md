@@ -11,7 +11,7 @@
 
 ![Both alerts fired during a controlled test](docs/images/alerts-fired.png)
 
-**Status:** complete · **Last update:** 2026-12 · **Part of:** Cloud & AI career roadmap, project 1
+**Status:** complete · **Last update:** 2026-12
 
 ---
 
