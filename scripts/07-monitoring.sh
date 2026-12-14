@@ -22,7 +22,7 @@ echo "Azure Monitor Agent installed on $VM."
 
 RULE_FILE=$(mktemp)
 sed "s|__WORKSPACE_ID__|$LAW_ID|" "$DIR/dcr-linux.json" > "$RULE_FILE"
-az monitor data-collection rule create -g "$RG" -n "$DCR" -l "$LOC" --rule-file "$RULE_FILE" --output none
+az monitor data-collection rule create -g "$RG" -n "$DCR" -l "$LOC" --rule-file "$RULE_FILE" --tags $TAGS --output none
 rm -f "$RULE_FILE"
 DCR_ID=$(az monitor data-collection rule show -g "$RG" -n "$DCR" --query id -o tsv)
 echo "Data collection rule $DCR created."
