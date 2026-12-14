@@ -116,9 +116,10 @@ bash scripts/99-cleanup.sh
 | VM `Standard_B2pts_v2` + 64 GB P6 disk | Free tier (750 h, 2 × P6) | 0 USD |
 | Bastion Developer | Free SKU | 0 USD |
 | Log Analytics | < 5 GB ingestion (free), 30-day retention, 0.1 GB daily cap | 0 USD |
-| Standard public IP | Only during sessions, removed afterwards | ≈ 0 USD |
-| Two log search alerts | 15-minute frequency | ≈ 1 USD |
-| **Actual cost, December 2026** | | **0.34 USD** |
+| Standard public IP | Billed hourly; only during sessions, removed afterwards | ≈ 0 USD |
+| Two log search alerts | 15-minute frequency, only while the lab is deployed | ≈ 1 USD if running all month |
+| **Actual cost, December 2026** | Almost entirely the static public IP before it was removed between sessions; alerts ran only a few days | **0.34 USD** |
+| **While the lab is removed** | `scripts/99-cleanup.sh`; rebuild in about 7 minutes | **0 USD** |
 
 A budget of 5 USD per month sends e-mails at 50 %, 90 % and 100 % actual and 100 % forecasted cost.
 Cleanup: `bash scripts/99-cleanup.sh` removes the workspace (permanently), the resource group and
