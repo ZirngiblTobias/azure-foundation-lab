@@ -56,3 +56,8 @@ than `lab` is denied (Deny policy). See ADR 0003.
 - Screenshots must not show subscription or tenant IDs, workspace IDs, public IPs,
   e-mail addresses, user names or host names of the local machine.
 - Mask IDs in terminal output, e.g. `… 2>&1 | sed "s/$SUB/<subscription-id>/g"`.
+
+## Cost control
+- Subscription budget `budget-fdlab-monthly`: 5 EUR per month, e-mail at 80 % actual and 100 % forecast.
+- VM deallocated and outbound public IP removed after every session (`scripts/04c-outbound-remove.sh`).
+- Log Analytics daily cap 0.1 GB; free tier services only (see ADR 0001–0004).
