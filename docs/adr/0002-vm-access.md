@@ -27,3 +27,5 @@ Use Azure Bastion with the Developer SKU (bas-fdlab-lab-sdc):
   no VNet peering, not suitable for production.
 - Upgrade path: Basic/Standard requires an AzureBastionSubnet (/26) and a Standard public IP.
 - Evidence: SSH session via Bastion works; `nc` to the public IP on port 22 times out.
+- Confirmed: the Bastion connection error explicitly requires TCP 22 from 168.63.129.16
+  (see docs/images/runbook-nsg-symptom.png).
